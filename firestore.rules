@@ -1,0 +1,17 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default rule: Require a user to be signed in to read or write any data.
+    // This is a good starting point for an authenticated portal app.
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Example of more restrictive rules you can add later:
+    // match /users/{userId} {
+    //   allow read, write: if request.auth != null && request.auth.uid == userId; // Only read/write their own document
+    // }
+  }
+}
